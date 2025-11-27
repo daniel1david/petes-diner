@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pete's Diner</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="footer.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon_io/favicon.ico">
+</head>
+
+<body>
+    <header>
+        <!-- use nav placeholder -->
+        <div id="nav-placeholder"></div>
+    </header>
+    <main>
+        <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="4000">
+                    <img src="assets/inside5.webp" class="d-block w-100" alt="Old fashioned diner">
+                </div>
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="assets/food1.jpg" class="d-block w-100" alt="Burger and chips">
+                </div>
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="assets/banner.jpg" class="d-block w-100" alt="Pete's Diner logo">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        <section class="text-center bg-danger text-white shiny-red text-2-shadow-neon-yellow py-5">
+            <div class="container">
+                <h2 class="fw-bold">The Restaurant</h2>
+                <p>The perfect spot for a visit down memory lane!<br>
+                Themed around a 50's & 60's American diner, Pete's collection of bygone era's memorabilia draws you in!</p>
+                <p>Enjoy hamburgers and fries, milkshakes, corndogs, waffles, scrumptious
+                breakfasts, T-Bone grills and live music</p>
+            </div>
+        </section>
+        <section class="text-center pt-5 pb-4">
+            <div class="container">
+                <h2 class="fw-bold">Location & Hours</h2>
+                <p>84 main Street 1876<br>
+                Walkerville<br>
+                South Africa</p>
+
+                <p>08:00 to 17:00, Weedays<br>
+                08:00 to 16:00 Saturdays<br>
+                08:00 to 15:00 Sundays</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer placeholder -->
+    <div id="footer-placeholder"></div>
+    <!-- Load nav and footer with error handling -->
+    <script>
+        // Reusable function to load partials
+        async function loadPartial(url, placeholderId, fallbackMessage = 'Failed to load content.') {
+            const placeholder = document.getElementById(placeholderId);
+
+            try {
+                const response = await fetch(url + '?v=' + Date.now()); // cache buster (optional)
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status} - ${response.statusText}`);
+                }
+
+                const html = await response.text();
+                placeholder.innerHTML = html;
+            } catch (error) {
+                console.error(`Failed to load ${url}:`, error);
+
+                // Optional: Show a clean error message instead of blank space
+                placeholder.innerHTML = `
+            <div style="background:#f8d7da; color:#721c24; padding:1rem; border:1px solid #f5c6cb; border-radius:4px; text-align:center;">
+                <strong>Warning:</strong> ${fallbackMessage} 
+                <br><small>${error.message}</small>
+            </div>
+            `;
+            }
+        }
+
+        // Load navigation and footer
+        loadPartial('nav.html', 'nav-placeholder', 'Navigation could not be loaded.');
+        loadPartial('footer.html', 'footer-placeholder', 'Footer could not be loaded.');
+
+        function updateNavbarHeight() {
+            const navbar = document.querySelector('.navbar, nav, #nav-placeholder > *');
+            if (navbar) {
+                const h = navbar.offsetHeight;
+                document.documentElement.style.setProperty('--navbar-height', h + 'px');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(updateNavbarHeight, 100);
+            setTimeout(updateNavbarHeight, 800);
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+</html>

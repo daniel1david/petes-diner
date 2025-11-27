@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="footer.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon_io/favicon.ico">
+</head>
+
+<body>
+    <header>
+        <!-- use nav placeholder -->
+        <div id="nav-placeholder"></div>
+    </header>
+    <main>
+        ABOUT
+    </main>
+
+    <!-- footer placeholder -->
+    <div id="footer-placeholder"></div>
+    <!-- Load nav and footer with error handling -->
+    <script>
+        // Reusable function to load partials
+        async function loadPartial(url, placeholderId, fallbackMessage = 'Failed to load content.') {
+            const placeholder = document.getElementById(placeholderId);
+
+            try {
+                const response = await fetch(url + '?v=' + Date.now()); // cache buster (optional)
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status} - ${response.statusText}`);
+                }
+
+                const html = await response.text();
+                placeholder.innerHTML = html;
+            } catch (error) {
+                console.error(`Failed to load ${url}:`, error);
+
+                // Optional: Show a clean error message instead of blank space
+                placeholder.innerHTML = `
+            <div style="background:#f8d7da; color:#721c24; padding:1rem; border:1px solid #f5c6cb; border-radius:4px; text-align:center;">
+                <strong>Warning:</strong> ${fallbackMessage} 
+                <br><small>${error.message}</small>
+            </div>
+            `;
+            }
+        }
+
+        // Load navigation and footer
+        loadPartial('nav.html', 'nav-placeholder', 'Navigation could not be loaded.');
+        loadPartial('footer.html', 'footer-placeholder', 'Footer could not be loaded.');
+
+        function updateNavbarHeight() {
+            const navbar = document.querySelector('.navbar, nav, #nav-placeholder > *');
+            if (navbar) {
+                const h = navbar.offsetHeight;
+                document.documentElement.style.setProperty('--navbar-height', h + 'px');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(updateNavbarHeight, 100);
+            setTimeout(updateNavbarHeight, 800);
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+</html>

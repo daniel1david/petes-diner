@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="footer.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon_io/favicon.ico">
+</head>
+
+<body>
+    <header>
+        <!-- use nav placeholder -->
+        <div id="nav-placeholder"></div>
+    </header>
+    <main>
+        <section class="menu-info">
+            <div class="container my-5">
+                <div class="row justify-content-center text-center">
+                    <div class="col-lg-10">
+                        <!-- Diner Badge -->
+                        <div class="d-inline-flex align-items-center bg-warning px-4 py-2 rounded-pill mb-4 shadow-sm">
+                            <i class="fas fa-utensils me-2 text-dark fs-5"></i>
+                            <span class="fw-bold text-dark fs-6">SINCE 1876</span>
+                        </div>
+
+                        <!-- Main Headline -->
+                        <h1 class="display-4 fw-bold text-dark mb-4">
+                            <span class="text-warning">Nostalgic</span>
+                            <span class="pipe-long mx-3 d-none d-md-inline">|</span>
+                            <span class="text-danger">Timeless</span>
+                            <span class="pipe-long mx-3 d-none d-md-inline">|</span>
+                            <span class="text-warning">Flavourful</span>
+                        </h1>
+
+                        <!-- Subheadline -->
+                        <div class="lead text-muted fs-5 mb-0">
+                            Pete's Diner serves up <strong>casual comfort food</strong> where classic recipes,
+                            fresh daily ingredients, and a whole lotta love make every meal feel like
+                            <em>coming home.</em>
+                        </div>
+
+                        <!-- Menu Images Grid -->
+                        <div class="row g-4 mt-5">
+                            <div class="col-md-6">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <img src="assets/menu1.jpg" class="card-img-top" alt="Pete's Diner Food Menu">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title fw-bold text-success">Food Menu</h5>
+                                        <p class="card-text text-muted small">
+                                            Burgers • Fries • Eggs
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <img src="assets/menu2.jpg" class="card-img-top" alt="Pete's Diner Drinks Menu">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title fw-bold text-success">Drinks Menu</h5>
+                                        <p class="card-text text-muted small">
+                                            Sodas • Shakes • Coffee
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Button -->
+                        <div class="text-center mt-5">
+                            <a href="assets/menu1.jpg" class="btn btn-outline-warning btn-lg px-4 pb-2 me-3 fw-bold shadow-sm" target="_blank">
+                                <i class="fas fa-hamburger me-1"></i>
+                                Food Menu
+                            </a>
+                            <a href="assets/menu2.jpg" class="btn btn-warning btn-lg px-4 fw-bold shadow-lg" target="_blank">
+                                <i class="fas fa-coffee me-1"></i>
+                                Drinks Menu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer placeholder -->
+    <div id="footer-placeholder"></div>
+    <!-- Load nav and footer with error handling -->
+    <script>
+        // Reusable function to load partials
+        async function loadPartial(url, placeholderId, fallbackMessage = 'Failed to load content.') {
+            const placeholder = document.getElementById(placeholderId);
+
+            try {
+                const response = await fetch(url + '?v=' + Date.now()); // cache buster (optional)
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status} - ${response.statusText}`);
+                }
+
+                const html = await response.text();
+                placeholder.innerHTML = html;
+            } catch (error) {
+                console.error(`Failed to load ${url}:`, error);
+
+                // Optional: Show a clean error message instead of blank space
+                placeholder.innerHTML = `
+            <div style="background:#f8d7da; color:#721c24; padding:1rem; border:1px solid #f5c6cb; border-radius:4px; text-align:center;">
+                <strong>Warning:</strong> ${fallbackMessage} 
+                <br><small>${error.message}</small>
+            </div>
+            `;
+            }
+        }
+
+        // Load navigation and footer
+        loadPartial('nav.html', 'nav-placeholder', 'Navigation could not be loaded.');
+        loadPartial('footer.html', 'footer-placeholder', 'Footer could not be loaded.');
+
+        function updateNavbarHeight() {
+            const navbar = document.querySelector('.navbar, nav, #nav-placeholder > *');
+            if (navbar) {
+                const h = navbar.offsetHeight;
+                document.documentElement.style.setProperty('--navbar-height', h + 'px');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(updateNavbarHeight, 100);
+            setTimeout(updateNavbarHeight, 800);
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

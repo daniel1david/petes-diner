@@ -1,0 +1,24 @@
+  .text-shadow-neon {
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.332);
+    letter-spacing: 3px;
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000; }
+    50%  { box-shadow: 0 0 30px #ff0088, 0 0 60px #ff0088; }
+    100% { box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000; }
+  }
+
+  /* Optional: make the whole navbar look like a neon sign */
+  nav.navbar {
+    border-bottom: 8px solid #ff0000;
+  }
+
+  .contact-btn:hover {
+    background-color: #008697 !important;
+  }
